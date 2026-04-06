@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Ashith Shettian — Consultant Physician | Mangaluru</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ─── RESET & ROOT ─── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --bg-white: #FFFFFF;
+    --bg-soft: #F8FAFC;
+    --primary-blue: #0F172A; /* Professional Medical Dark Blue */
+    --accent-blue: #3B82F6;   /* Healing Blue */
+    --text-dark: #1E293B;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --white: #FFFFFF;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-white);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── SCROLL REVEAL ANIMATION ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── NAVIGATION ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 20px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: var(--transition);
+    background: transparent;
+  }
+
+  nav.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    padding: 12px 5%;
+    box-shadow: 0 1px 0 var(--border-color);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--primary-blue);
+    text-decoration: none;
+    z-index: 1001;
+  }
+
+  .nav-logo span { color: var(--accent-blue); font-weight: 300; }
+
+  .nav-links { display: flex; gap: 30px; align-items: center; }
+
+  .nav-links a {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dark);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--accent-blue); }
+
+  .nav-cta {
+    background: var(--primary-blue);
+    color: white !important;
+    padding: 10px 20px;
+    border-radius: 4px;
+  }
+
+  /* Mobile Toggle */
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    z-index: 1001;
+  }
+  .menu-toggle span {
+    width: 25px; height: 2px;
+    background: var(--primary-blue);
+    transition: var(--transition);
+  }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    padding: 120px 5% 60px;
+    display: flex; align-items: center;
+    background: radial-gradient(circle at top right, #f0f7ff, #ffffff);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-shape {
+    position: absolute; top: 0; right: 0;
+    width: 45%; height: 100%;
+    background: var(--accent-blue);
+    clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 0.04;
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 850px; }
+
+  .hero-eyebrow {
+    color: var(--accent-blue);
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin-bottom: 20px;
+    display: flex; align-items: center; gap: 15px;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 8vw, 80px);
+    line-height: 1.1;
+    color: var(--primary-blue);
+    margin-bottom: 25px;
+  }
+
+  .hero-title em { font-style: italic; font-weight: 300; }
+
+  .hero-sub {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--text-muted);
+    max-width: 600px;
+    margin-bottom: 40px;
+  }
+
+  .btn-primary {
+    background: var(--primary-blue);
+    color: white;
+    padding: 16px 32px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    display: inline-block;
+    transition: var(--transition);
+  }
+  .btn-primary:hover { background: var(--accent-blue); transform: translateY(-2px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2); }
+
+  /* ─── STATS ─── */
+  .stats-bar {
+    padding: 60px 5%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    background: var(--white);
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+  }
+  .stat-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 48px; color: var(--primary-blue); line-height: 1; }
+  .stat-item p { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.15em; margin-top: 8px; font-weight: 600; }
+
+  /* ─── TESTIMONIALS ─── */
+  .testimonials { padding: 100px 5%; background: var(--bg-white); }
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+  }
+  .testimonial-card {
+    padding: 40px;
+    background: var(--bg-soft);
+    border-left: 4px solid var(--accent-blue);
+  }
+  .testimonial-card p { font-style: italic; color: var(--text-dark); margin-bottom: 20px; font-size: 15px; }
+  .testimonial-card .author { font-weight: 700; font-size: 13px; text-transform: uppercase; color: var(--primary-blue); }
+
+  /* ─── SERVICES ─── */
+  .services { padding: 100px 5%; background: var(--bg-soft); }
+  .section-label { color: var(--accent-blue); font-size: 11px; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 15px; display: block; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(32px, 5vw, 48px); color: var(--primary-blue); margin-bottom: 60px; }
+  
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+  }
+  .service-card:hover {
+    border-color: var(--accent-blue);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+  }
+  .service-icon { font-size: 32px; margin-bottom: 20px; display: block; }
+  .service-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 24px; margin-bottom: 12px; color: var(--primary-blue); }
+  .service-card p { font-size: 14px; color: var(--text-muted); }
+
+  /* ─── ABOUT ─── */
+  .about-firm {
+    padding: 100px 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .abstract-visual {
+    height: 450px;
+    background: var(--primary-blue);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+  .abstract-visual::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent);
+    background-size: 100px 100px;
+  }
+  
+  /* ─── CONTACT ─── */
+  .contact { padding: 100px 5%; background: var(--primary-blue); color: white; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; }
+  .contact-info-block { margin-bottom: 35px; }
+  .contact-info-block h5 { font-size: 10px; text-transform: uppercase; color: var(--accent-blue); letter-spacing: 0.15em; margin-bottom: 8px; }
+  .contact-info-block p { font-size: clamp(16px, 2vw, 19px); font-weight: 300; opacity: 0.9; }
+  
+  .contact-form { background: rgba(255,255,255,0.03); padding: 40px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .contact-form input, .contact-form textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 14px;
+    color: white;
+    margin-bottom: 20px;
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 14px;
+  }
+  .contact-form textarea { resize: none; }
+  .contact-form input:focus { border-color: var(--accent-blue); outline: none; background: rgba(255,255,255,0.12); }
+  
+  .btn-submit {
+    background: var(--accent-blue);
+    color: white;
+    border: none;
+    padding: 16px 40px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    width: 100%;
+    transition: var(--transition);
+  }
+  .btn-submit:hover { background: #2563eb; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    padding: 40px 5%;
+    background: #020617;
+    color: rgba(255,255,255,0.4);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+  }
+  .footer-credit { opacity: 0.8; }
+  .footer-credit strong { color: rgba(255,255,255,0.7); }
+
+  /* ─── MOBILE RESPONSIVENESS ─── */
+  @media (max-width: 1024px) {
+    .about-firm, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
+    .hero { text-align: center; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-sub { margin-left: auto; margin-right: auto; }
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 15px 20px; }
+    .nav-links {
+      position: fixed; top: 0; right: -100%;
+      height: 100vh; width: 80%;
+      background: var(--white);
+      flex-direction: column;
+      justify-content: center;
+      transition: var(--transition);
+      box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    }
+    .nav-links.active { right: 0; }
+    .menu-toggle { display: flex; }
+    
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .abstract-visual { height: 300px; }
+    .contact-form { padding: 25px; }
+    footer { flex-direction: column; gap: 15px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">Dr. Ashith <span>Shettian</span></a>
+  
+  <div class="menu-toggle" id="mobile-menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <div class="nav-links" id="nav-content">
+    <a href="#about">The Physician</a>
+    <a href="#services">Specialties</a>
+    <a href="#testimonials">Patient Reviews</a>
+    <a href="#contact">Clinic</a>
+    <a href="#contact" class="nav-cta">Book Appointment</a>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero reveal">
+  <div class="hero-shape"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Consultant Physician • Mangaluru</div>
+    <h1 class="hero-title">Trusted <em>Care</em>,<br>Comprehensive <em>Health</em>.</h1>
+    <p class="hero-sub">Providing expert medical consultation and personalized treatment plans at Athena Hospital, Falnir. Dedicated to your long-term well-being.</p>
+    <a href="#services" class="btn-primary">View Specialties</a>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<section class="stats-bar reveal" id="stats-section">
+  <div class="stat-item">
+    <h3 class="counter" data-target="5.0" data-decimals="1">0.0</h3>
+    <p>Google Rating</p>
+  </div>
+  <div class="stat-item">
+    <h3 class="counter" data-target="98" data-suffix="+">0</h3>
+    <p>Patient Reviews</p>
+  </div>
+  <div class="stat-item">
+    <h3 class="counter" data-target="100" data-suffix="%">0</h3>
+    <p>Patient Satisfaction</p>
+  </div>
+</section>
+
+<!-- ─── ABOUT THE PHYSICIAN ─── -->
+<section class="about-firm reveal" id="about">
+  <div class="abstract-visual">
+    <div style="position: absolute; bottom: 30px; left: 30px; color: white;">
+      <h2 style="font-family: 'Cormorant Garamond'; font-size: 32px;">Clinical Excellence.</h2>
+      <h2 style="font-family: 'Cormorant Garamond'; font-size: 32px; opacity: 0.5;">Compassionate Care.</h2>
+    </div>
+  </div>
+  <div class="about-content">
+    <span class="section-label">Consultant Physician</span>
+    <h2 class="section-title">Evidence-Based Medicine for Your Family</h2>
+    <p>Based at the prestigious Athena Hospital in Mangaluru, Dr. Ashith Shettian is a highly regarded Consultant Physician known for his thorough diagnostic approach and empathetic patient care.</p>
+    <p>He specializes in the management of chronic conditions such as Diabetes and Hypertension, as well as acute infectious diseases, ensuring that every patient receives a treatment plan tailored to their specific lifestyle and health needs.</p>
+    <div style="margin-top: 25px; padding-top: 25px; border-top: 1px solid var(--border-color);">
+        <p style="font-size: 14px; color: var(--text-dark);"><strong>Location:</strong> 1st Floor, Athena Hospital, Falnir Road, Mangaluru.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section class="services reveal" id="services">
+  <div class="section-header">
+    <span class="section-label">Medical Expertise</span>
+    <h2 class="section-title">Comprehensive Healthcare Services</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🩺</span>
+      <h4>Internal Medicine</h4>
+      <p>Expert diagnosis and non-surgical treatment of complex adult health conditions and systemic diseases.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🩸</span>
+      <h4>Diabetes Management</h4>
+      <p>Comprehensive care for Type 1 and Type 2 diabetes, focusing on long-term glucose control and complication prevention.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">❤️</span>
+      <h4>Hypertension Care</h4>
+      <p>Evidence-based management of high blood pressure to reduce risks of cardiovascular disease and stroke.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🌡️</span>
+      <h4>Infectious Diseases</h4>
+      <p>Treatment for viral fevers, seasonal infections, and systemic bacterial conditions with precise clinical protocols.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">📋</span>
+      <h4>Preventive Health</h4>
+      <p>Proactive health screenings, executive check-ups, and lifestyle counseling to prevent future illnesses.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">🏥</span>
+      <h4>Chronic Care</h4>
+      <p>Long-term management of respiratory, metabolic, and age-related ailments with dedicated follow-ups.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section class="testimonials reveal" id="testimonials">
+    <span class="section-label">Patient Feedback</span>
+    <h2 class="section-title">What Our Patients Say</h2>
+    <div class="testimonial-grid">
+        <div class="testimonial-card reveal">
+            <p>"Dr. Ashith is very patient and explains the diagnosis very clearly. He doesn't prescribe unnecessary medicines and focuses on overall health."</p>
+            <div class="author">— S. Rai</div>
+        </div>
+        <div class="testimonial-card reveal">
+            <p>"One of the best physicians in Mangaluru. His approach to chronic diabetes management has helped my father improve his quality of life immensely."</p>
+            <div class="author">— Pradeep Kumar</div>
+        </div>
+        <div class="testimonial-card reveal">
+            <p>"Highly recommended. The consultation is very detailed, and he takes the time to listen to all your symptoms without rushing."</p>
+            <div class="author">— Ananya D'Souza</div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section class="contact reveal" id="contact">
+  <div class="contact-grid">
+    <div>
+      <span class="section-label" style="color:white; opacity: 0.6;">Contact Clinic</span>
+      <h2 class="section-title" style="color:white; margin-bottom: 40px;">Book your clinical consultation today.</h2>
+      
+      <div class="contact-info-block">
+        <h5>Clinic Location</h5>
+        <p>1st Floor, Athena Hospital, Falnir Rd,<br>Opp. Malabar Gold, Mangaluru, 575001</p>
+      </div>
+      
+      <div class="contact-info-block">
+        <h5>Appointment Desk</h5>
+        <p>+91 98862 91338</p>
+      </div>
+      
+      <div class="contact-info-block">
+        <h5>Clinic Hours</h5>
+        <p>Mon – Sat: 10:00 AM – 06:30 PM<br><small style="opacity: 0.6;">Sunday: By Appointment Only</small></p>
+      </div>
+    </div>
+    
+    <div class="contact-form">
+      <form>
+        <div class="form-row">
+          <input type="text" placeholder="Patient Name" required>
+          <input type="tel" placeholder="Mobile Number" required>
+        </div>
+        <input type="email" placeholder="Email Address (Optional)">
+        <textarea rows="5" placeholder="Please describe your health concern or preferred appointment date." required></textarea>
+        <button type="submit" class="btn-submit">Request Appointment</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div>© 2026 Dr. Ashith Shettian. Consultant Physician.</div>
+  <div class="footer-credit">Managed at <strong>Athena Hospital</strong></div>
+</footer>
+
+<script>
+  // Navbar Scroll Effect
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('navbar');
+    if (window.scrollY > 50) {
+      navbar.classList.add('scrolled');
+    } else {
+      navbar.classList.remove('scrolled');
+    }
+  });
+
+  // Mobile Menu Toggle
+  const menuToggle = document.getElementById('mobile-menu');
+  const navContent = document.getElementById('nav-content');
+
+  menuToggle.addEventListener('click', () => {
+    navContent.classList.toggle('active');
+    const spans = menuToggle.querySelectorAll('span');
+    spans[0].style.transform = navContent.classList.contains('active') ? 'rotate(45deg) translate(5px, 6px)' : 'none';
+    spans[1].style.opacity = navContent.classList.contains('active') ? '0' : '1';
+    spans[2].style.transform = navContent.classList.contains('active') ? 'rotate(-45deg) translate(5px, -6px)' : 'none';
+  });
+
+  // Close menu when a link is clicked
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navContent.classList.remove('active');
+    });
+  });
+
+  // Smooth Scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        window.scrollTo({
+          top: target.offsetTop - 80,
+          behavior: 'smooth'
+        });
+      }
+    });
+  });
+
+  /* ─── PAGE LOAD & SCROLL REVEAL ─── */
+  const revealCallback = (entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        if (entry.target.id === 'stats-section') {
+            startCounters();
+        }
+      }
+    });
+  };
+
+  const revealObserver = new IntersectionObserver(revealCallback, {
+    threshold: 0.1
+  });
+
+  document.querySelectorAll('.reveal').forEach(element => {
+    revealObserver.observe(element);
+  });
+
+  /* ─── NUMBER COUNTER ENGINE ─── */
+  function startCounters() {
+    const counters = document.querySelectorAll('.counter');
+    const speed = 2000;
+
+    counters.forEach(counter => {
+      const target = +counter.getAttribute('data-target');
+      const decimals = +counter.getAttribute('data-decimals') || 0;
+      const suffix = counter.getAttribute('data-suffix') || '';
+      const increment = target / (speed / 16);
+
+      let current = 0;
+
+      const updateCount = () => {
+        if (current < target) {
+          current += increment;
+          counter.innerText = current.toFixed(decimals) + suffix;
+          requestAnimationFrame(updateCount);
+        } else {
+          counter.innerText = target.toFixed(decimals) + suffix;
+        }
+      };
+
+      updateCount();
+    });
+  }
+
+  window.addEventListener('load', () => {
+      document.querySelector('.hero').classList.add('active');
+  });
+</script>
+
+</body>
+</html>
